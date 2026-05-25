@@ -1,0 +1,99 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: #f0f4f8;
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+
+* { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+
+.mat-mdc-card {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04) !important;
+}
+
+/* ─── Profile Menu (rendered outside component scope) ─── */
+.profile-menu {
+  border-radius: 16px !important;
+  overflow: hidden;
+  min-width: 260px !important;
+}
+
+.profile-menu .menu-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 20px 16px;
+  background: linear-gradient(135deg, #f8f9ff, #f0f1ff);
+}
+
+.profile-menu .menu-avatar-lg {
+  font-size: 38px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.profile-menu .menu-profile-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.profile-menu .menu-profile-info strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-menu .menu-spec {
+  font-size: 12px;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.profile-menu .menu-clinic,
+.profile-menu .menu-phone,
+.profile-menu .menu-reg {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.profile-menu .menu-clinic mat-icon,
+.profile-menu .menu-phone mat-icon,
+.profile-menu .menu-reg mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  color: #94a3b8;
+}
